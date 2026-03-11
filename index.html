@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz Técnico ADT FY2026 — Equipos y Requerimientos</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:#0A1628;font-family:'Segoe UI',Calibri,sans-serif;}
+    button{font-family:'Segoe UI',Calibri,sans-serif;}
+    ::-webkit-scrollbar{width:6px;}
+    ::-webkit-scrollbar-track{background:#0D1F35;}
+    ::-webkit-scrollbar-thumb{background:#1A3A5C;border-radius:3px;}
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState} = React;
+
+const questions = [
+  {
+    id:1, category:"Panel Qolsys",
+    question:"¿Cuántos dispositivos inalámbricos soporta el Panel Qolsys (Cód. 017-646) como máximo?",
+    options:["64 elementos","96 elementos","128 elementos","256 elementos"],
+    correct:2,
+    explanation:"El Panel Qolsys soporta hasta 128 elementos inalámbricos. Incluye cámara 5MP, parlante, micrófono, detector de vidrio y se integra con Alarm.com. Está incluido en TODOS los kits."
+  },
+  {
+    id:2, category:"Panel Qolsys",
+    question:"¿Cuáles son las 5 funciones clave del Panel Qolsys en FY2026?",
+    options:[
+      "Cámara 5MP, parlante, micrófono, grabación continua y Alarm.com",
+      "Parlante + micrófono, centro de mensajes, soporte 128 elementos, Alarm.com y detector de quiebre de vidrio",
+      "Cámara de seguridad, sirena integrada, sensor PIR, detector de humo y Alarm.com",
+      "Detector de vidrio, GPS, sensor de temperatura, micrófono y grabación en la nube"
+    ],
+    correct:1,
+    explanation:"Las 5 funciones del Panel Qolsys FY2026 son: Parlante + Micrófono (bidireccional con central), Centro de Mensajes (notificaciones y tutoriales), soporte para 128 elementos inalámbricos, integración con Alarm.com y Detector de quiebre de vidrio. La función de cámara que capturaba imágenes al armar/desarmar ya no está vigente en esta versión."
+  },
+  {
+    id:3, category:"Sensores PIR",
+    question:"En el FY2026, ¿cuál es el ángulo de cobertura del PIR Exterior (Cód. 01319)?",
+    options:["64° y alcance 8 mts","90° y alcance 12 mts","113° y alcance 10 mts","90° y alcance 8 mts"],
+    correct:1,
+    explanation:"Según la tabla actualizada FY2026, el PIR Exterior (Cód. 01319) tiene 90° de cobertura y alcance de 12 mts, igual que el PIR interior. Es resistente a intemperie. Ideal para jardines, accesos y garage."
+  },
+  {
+    id:4, category:"Sensores PIR",
+    question:"Un cliente tiene dos perros: uno de 20 kg y otro de 28 kg. ¿Qué sensor PIR es compatible con ambos?",
+    options:["PIR Exterior (anti-mascota 30 kg) — Compatible","PIR Interior (anti-mascota 30 kg) — Compatible","Ningún PIR — solo contactos magnéticos","PIR CAM interior (anti-mascota 18 kg) — No compatible con el de 28 kg"],
+    correct:1,
+    explanation:"El PIR Interior (Cód. 00882) tiene anti-mascota hasta 30 kg, por lo que cubre ambos perros. El PIR Exterior actualizado también tiene 30 kg según la tabla FY2026. Los PIR con cámara tienen anti-mascota de 18 kg."
+  },
+  {
+    id:5, category:"Cámaras IP",
+    question:"¿Cuál es la GRAN diferencia de la Cámara IP Exterior FY2026 vs la versión anterior?",
+    options:["Ahora graba en 4K en lugar de HD","Ahora tiene audio bidireccional (antes no tenía)","Ahora tiene visión nocturna de 20 metros","Ahora detecta movimiento por sí sola sin panel"],
+    correct:1,
+    explanation:"Cambio clave FY2026: la Cámara IP Exterior (Cód. 017-414) ahora incorpora audio bidireccional. Antes NO tenía audio. Ambas cámaras (interior y exterior) ahora tienen audio bidireccional."
+  },
+  {
+    id:6, category:"Cámaras IP",
+    question:"¿Cuál es la visión nocturna de la Cámara IP Interior (Cód. 017-402) vs la Exterior (Cód. 017-414)?",
+    options:["Interior: 12 mts — Exterior: 5 mts","Interior: 5 mts — Exterior: 12 mts","Ambas: 10 mts","Ambas: 12 mts"],
+    correct:1,
+    explanation:"Cámara Interior: visión nocturna hasta 5 mts, ángulo 113°. Cámara Exterior: visión nocturna hasta 12 mts, ángulo 117°, resistente a intemperie. Ambas graban en 1920×1080 HD."
+  },
+  {
+    id:7, category:"Cámaras IP",
+    question:"¿Qué significa que las cámaras IP 'no activan el sistema'?",
+    options:["Las cámaras no funcionan de noche","Las cámaras son solo disuasivas, no generan alarma por sí solas","Las cámaras no se conectan al panel","Las cámaras no tienen grabación"],
+    correct:1,
+    explanation:"Las cámaras IP son disuasivas: permiten ver en tiempo real, verificar emergencias y grabar con reglas personalizadas, pero NO activan la alarma por sí solas. La alarma la activan los sensores PIR y contactos magnéticos."
+  },
+  {
+    id:8, category:"Cámaras IP",
+    question:"El PIR con cámara (Cód. 01340), ¿cuántas fotos puede enviar a pedido del usuario por mes?",
+    options:["10 fotos/mes","20 fotos/mes","40 fotos/mes","Ilimitadas"],
+    correct:2,
+    explanation:"El PIR CAM captura hasta 10 fotos por evento de intrusión. Además, el usuario puede solicitar fotos hasta 40 veces por mes por cuenta. Su anti-mascota es de 18 kg (menor que el PIR estándar de 30 kg)."
+  },
+  {
+    id:9, category:"Requerimientos Internet",
+    question:"¿Qué sucede con el internet SATELITAL en el sistema ADT según FY2026?",
+    options:["Está totalmente prohibido y nunca se acepta","Es compatible con limitaciones según análisis técnico del instalador","Es el más recomendado por su estabilidad","Es compatible solo para cámaras, no para la alarma"],
+    correct:1,
+    explanation:"FY2026 actualiza esto: el satelital ya no es un 'no rotundo', sino que es compatible SOLO bajo verificación de factibilidad técnica. Sigue siendo el menos recomendado por alta latencia."
+  },
+  {
+    id:10, category:"Requerimientos Internet",
+    question:"Un cliente no tiene internet en su hogar. ¿Cómo funciona el sistema ADT?",
+    options:["No se puede instalar, necesita internet obligatoriamente","El sistema funciona con SIM card incluida en el panel, pero sin cámaras IP","El sistema funciona igual con todas las funciones incluyendo cámaras","Solo funciona si tiene datos móviles en su celular"],
+    correct:1,
+    explanation:"Sin internet: el panel Qolsys opera vía SIM card (línea celular incluida). Alarma, sensores y monitoreo 24/7 funcionan normalmente. Solo las cámaras IP quedan fuera ya que requieren Wi-Fi."
+  },
+  {
+    id:11, category:"Requerimientos Cámaras",
+    question:"Para instalar una cámara IP, el asesor debe verificar 3 requisitos. ¿Cuáles son?",
+    options:["Internet, contraseña telefónica y nómina de contactos","Enchufe eléctrico, señal Wi-Fi e internet compatible","Panel instalado, RUT acreditado y Wi-Fi","Distancia al router, tipo de muro y número de pisos"],
+    correct:1,
+    explanation:"Los 3 requisitos para cámaras IP son: 1) Enchufe eléctrico (cable máx. 10 mts con alargador), 2) Señal Wi-Fi en el punto de instalación (si es débil → Repetidor Wi-Fi Cód. 01316), 3) Internet compatible."
+  },
+  {
+    id:12, category:"Contactos Magnéticos",
+    question:"¿Qué contacto magnético se usa para cortinas metálicas y portones de garaje?",
+    options:["Estándar (Cód. 00438)","Blindado (Cód. 01318)","Extrafuerte (Cód. 00405)","Shock Detector (Cód. 00404)"],
+    correct:1,
+    explanation:"El Contacto Blindado (Cód. 01318) es adicional y está diseñado para cortinas metálicas y portones. El Estándar (00438) es para puertas y ventanas normales. El Extrafuerte es para alta vibración o espacios industriales."
+  },
+  {
+    id:13, category:"Accesorios",
+    question:"¿Cuál es la diferencia entre el Repetidor de Señal (00632) y el Repetidor Wi-Fi (01316)?",
+    options:["Son lo mismo, solo tienen distinto código","El 00632 amplifica la señal de los sensores al panel. El 01316 amplifica Wi-Fi para cámaras IP","El 00632 es para cámaras y el 01316 para sensores","El 00632 es interior y el 01316 es exterior"],
+    correct:1,
+    explanation:"Son completamente distintos: Repetidor de Señal (00632) → amplía el alcance de sensores inalámbricos hacia el panel (para muros sólidos, espacios amplios). Repetidor Wi-Fi (01316) → amplía señal Wi-Fi solo para cámaras IP."
+  },
+  {
+    id:14, category:"Detectores Especiales",
+    question:"Un cliente tiene una bodega refrigerada con maquinaria sensible. ¿Qué detector especial le recomiendas?",
+    options:["Detector de Inundación (Cód. 00838)","Detector de Temperatura (Cód. 01322)","Detector de Humo y Fuego (Cód. 00257)","Shock Detector (Cód. 00404)"],
+    correct:1,
+    explanation:"El Detector de Temperatura (Cód. 01322) registra y notifica variaciones de temperatura en máquinas y zonas específicas. Ideal para bodegas refrigeradas, data centers o zonas donde el control de temperatura es crítico."
+  },
+  {
+    id:15, category:"Venta Consultiva",
+    question:"Para el Caso 2 (Juan, casa 1 piso, perro 15 kg, internet cable, rejas en ventanas), ¿qué kit recomienda la capacitación FY2026?",
+    options:["Plan Control: Panel + 2 PIR interior + 4 contactos magnéticos","Plan Live Plus 1: Panel + 1 PIR interior + 2 contactos magnéticos + 2 cámaras exteriores + sirena + placa","Plan Live Interior: Panel + 1 PIR interior + 1 cámara interior","Plan Control: Panel + sensores básicos sin cámara"],
+    correct:1,
+    explanation:"El kit recomendado es Plan Live Plus 1: Panel + 1 PIR interior (living/comedor) + 2 contactos magnéticos (puerta principal + patio) + 2 cámaras exteriores (frontis y patio) + sirena exterior + placa. Como tiene rejas, NO necesita contactos en ventanas."
+  }
+];
+
+const catColors={
+  "Panel Qolsys":"#1A3A5C","Sensores PIR":"#C0392B","Cámaras IP":"#1a6e8e",
+  "Requerimientos Internet":"#6c3483","Requerimientos Cámaras":"#6c3483",
+  "Contactos Magnéticos":"#1e7b3a","Accesorios":"#b7770d",
+  "Detectores Especiales":"#a04000","Venta Consultiva":"#0d6e4b"
+};
+
+function Quiz(){
+  const [step,setStep]=useState("intro");
+  const [cur,setCur]=useState(0);
+  const [sel,setSel]=useState(null);
+  const [answered,setAnswered]=useState(false);
+  const [score,setScore]=useState(0);
+  const [wrongs,setWrongs]=useState([]);
+
+  const q=questions[cur];
+  const cc=catColors[q?.category]||"#1A3A5C";
+  const progress=(cur/questions.length)*100;
+  const pct=Math.round((score/questions.length)*100);
+  const passed=pct>=70;
+  const incorrectas=cur+(answered&&sel!==q?.correct?1:0)-score;
+
+  function pick(idx){
+    if(answered)return;
+    setSel(idx);setAnswered(true);
+    if(idx===q.correct)setScore(s=>s+1);
+    else setWrongs(w=>[...w,{...q,selectedIdx:idx}]);
+  }
+  function next(){
+    if(cur+1>=questions.length)setStep("result");
+    else{setCur(c=>c+1);setSel(null);setAnswered(false);}
+  }
+  function restart(){
+    setCur(0);setSel(null);setAnswered(false);setScore(0);setWrongs([]);setStep("quiz");
+  }
+
+  const S={minHeight:"100vh",background:"#0A1628",display:"flex",alignItems:"center",justifyContent:"center",padding:"20px",overflowY:"auto"};
+  const W={maxWidth:700,width:"100%"};
+
+  if(step==="intro") return(
+    <div style={S}><div style={{...W,textAlign:"center"}}>
+      <div style={{fontSize:56,marginBottom:12}}>🔒</div>
+      <div style={{color:"#aaa",fontSize:12,textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>ADT · Next Level · FY2026</div>
+      <div style={{color:"#fff",fontSize:32,fontWeight:"bold",marginBottom:6}}>Quiz Técnico</div>
+      <div style={{color:"#F39C12",fontSize:17,marginBottom:8}}>Equipos · Sensores · Cámaras · Requerimientos</div>
+      <div style={{display:"inline-block",background:"#C0392B",borderRadius:8,padding:"4px 14px",fontSize:12,color:"#fff",fontWeight:"bold",marginBottom:28}}>⚡ Actualizado FY2026</div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:12,marginBottom:28}}>
+        {[["15","Preguntas","❓"],["70%","Para aprobar","🎯"],["9","Categorías","📚"]].map(([n,l,i])=>(
+          <div key={l} style={{background:"#0D1F35",borderRadius:12,padding:"18px 12px"}}>
+            <div style={{fontSize:26}}>{i}</div>
+            <div style={{color:"#F39C12",fontSize:22,fontWeight:"bold"}}>{n}</div>
+            <div style={{color:"#888",fontSize:11}}>{l}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{background:"#0D1F35",borderRadius:12,padding:"14px 18px",marginBottom:24,textAlign:"left"}}>
+        <div style={{color:"#aaa",fontSize:11,marginBottom:8,fontWeight:"bold",textTransform:"uppercase",letterSpacing:1}}>Temas incluidos:</div>
+        <div style={{display:"flex",flexWrap:"wrap",gap:7}}>
+          {Object.entries(catColors).map(([cat,color])=>(
+            <span key={cat} style={{background:color,borderRadius:6,padding:"3px 9px",fontSize:11,color:"#fff",fontWeight:"bold"}}>{cat}</span>
+          ))}
+        </div>
+      </div>
+      <button onClick={()=>setStep("quiz")} style={{width:"100%",padding:"15px",background:"#C0392B",color:"#fff",border:"none",borderRadius:12,fontSize:17,fontWeight:"bold",cursor:"pointer"}}>
+        Comenzar Quiz →
+      </button>
+    </div></div>
+  );
+
+  if(step==="result") return(
+    <div style={S}><div style={W}>
+      <div style={{background:"#0D1F35",borderRadius:16,overflow:"hidden",boxShadow:"0 20px 60px rgba(0,0,0,0.5)"}}>
+        <div style={{background:passed?"#1a6b3a":"#8b1a1a",padding:"28px 32px",textAlign:"center"}}>
+          <div style={{fontSize:52,marginBottom:6}}>{passed?"🏆":"📚"}</div>
+          <div style={{fontSize:30,fontWeight:"bold",color:"#fff",marginBottom:4}}>{passed?"¡Aprobado!":"Necesitas repasar"}</div>
+          <div style={{fontSize:17,color:"rgba(255,255,255,0.8)"}}>{score} de {questions.length} correctas</div>
+        </div>
+        <div style={{padding:"24px 28px"}}>
+          <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:20}}>
+            <div style={{flex:1,height:13,background:"#1e3a5f",borderRadius:7,overflow:"hidden"}}>
+              <div style={{width:`${pct}%`,height:"100%",background:passed?"#27ae60":"#e74c3c",borderRadius:7}}/>
+            </div>
+            <div style={{fontSize:24,fontWeight:"bold",color:passed?"#27ae60":"#e74c3c",minWidth:52}}>{pct}%</div>
+          </div>
+          <div style={{display:"flex",gap:7,flexWrap:"wrap",marginBottom:18}}>
+            {[...new Set(questions.map(q=>q.category))].map(cat=>{
+              const cq=questions.filter(q=>q.category===cat);
+              const cr=cq.filter(q=>!wrongs.find(w=>w.id===q.id)).length;
+              return <div key={cat} style={{background:"#1a2f4a",borderRadius:7,padding:"4px 10px",fontSize:11}}>
+                <span style={{color:catColors[cat]||"#fff",fontWeight:"bold"}}>{cat}</span>
+                <span style={{color:"#aaa",marginLeft:5}}>{cr}/{cq.length}</span>
+              </div>;
+            })}
+          </div>
+          {wrongs.length>0&&<div>
+            <div style={{color:"#e74c3c",fontWeight:"bold",fontSize:12,marginBottom:10,textTransform:"uppercase",letterSpacing:1}}>⚠️ Repasar ({wrongs.length})</div>
+            {wrongs.map((w,i)=>(
+              <div key={i} style={{background:"#111827",borderLeft:`4px solid ${catColors[w.category]||"#e74c3c"}`,borderRadius:"0 8px 8px 0",padding:"10px 14px",marginBottom:9}}>
+                <div style={{color:"#ddd",fontSize:12,marginBottom:5,fontWeight:"bold"}}>{w.question}</div>
+                <div style={{fontSize:11,color:"#e74c3c",marginBottom:3}}>❌ Tu respuesta: {w.options[w.selectedIdx]}</div>
+                <div style={{fontSize:11,color:"#27ae60",marginBottom:5}}>✅ Correcta: {w.options[w.correct]}</div>
+                <div style={{fontSize:10,color:"#777",fontStyle:"italic"}}>{w.explanation}</div>
+              </div>
+            ))}
+          </div>}
+          <button onClick={restart} style={{width:"100%",marginTop:18,padding:"13px",background:"#C0392B",color:"#fff",border:"none",borderRadius:10,fontSize:15,fontWeight:"bold",cursor:"pointer"}}>
+            🔄 Reintentar Quiz
+          </button>
+        </div>
+      </div>
+    </div></div>
+  );
+
+  return(
+    <div style={S}><div style={W}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:13}}>
+        <div>
+          <div style={{color:"#aaa",fontSize:11,textTransform:"uppercase",letterSpacing:1}}>Quiz Técnico · ADT FY2026</div>
+          <div style={{color:"#fff",fontSize:16,fontWeight:"bold"}}>Equipos y Requerimientos</div>
+        </div>
+        <div style={{background:"#1A3A5C",borderRadius:10,padding:"7px 14px",textAlign:"center"}}>
+          <div style={{color:"#F39C12",fontSize:21,fontWeight:"bold"}}>{cur+1}<span style={{color:"#555",fontSize:12}}>/{questions.length}</span></div>
+          <div style={{color:"#888",fontSize:9,textTransform:"uppercase",letterSpacing:1}}>Pregunta</div>
+        </div>
+      </div>
+      <div style={{height:5,background:"#1e3a5f",borderRadius:3,marginBottom:18,overflow:"hidden"}}>
+        <div style={{width:`${progress}%`,height:"100%",background:"#C0392B",borderRadius:3,transition:"width 0.4s ease"}}/>
+      </div>
+      <div style={{background:"#0D1F35",borderRadius:16,overflow:"hidden",boxShadow:"0 12px 40px rgba(0,0,0,0.4)"}}>
+        <div style={{padding:"20px 24px 16px"}}>
+          <span style={{display:"inline-block",background:cc,borderRadius:6,padding:"3px 10px",fontSize:10,fontWeight:"bold",color:"#fff",textTransform:"uppercase",letterSpacing:1,marginBottom:11}}>{q.category}</span>
+          <div style={{fontSize:16,fontWeight:"bold",color:"#fff",lineHeight:1.45}}>{q.question}</div>
+        </div>
+        <div style={{padding:"0 16px 20px",display:"flex",flexDirection:"column",gap:8}}>
+          {q.options.map((opt,idx)=>{
+            let bg="#0f2440",border="#1e3a5f",tc="#bbb",icon=null;
+            if(answered){
+              if(idx===q.correct){bg="#0d3b1e";border="#27ae60";tc="#fff";icon="✅";}
+              else if(idx===sel){bg="#3b0d0d";border="#e74c3c";tc="#fff";icon="❌";}
+              else{bg="#08172a";border="#152840";tc="#444";}
+            } else if(sel===idx){bg="#1A3A5C";border="#4a8fc0";tc="#fff";}
+            return(
+              <button key={idx} onClick={()=>pick(idx)} style={{background:bg,border:`2px solid ${border}`,borderRadius:10,padding:"12px 15px",textAlign:"left",cursor:answered?"default":"pointer",color:tc,fontSize:13,display:"flex",alignItems:"center",gap:10,transition:"all 0.15s ease"}}>
+                <span style={{background:border,borderRadius:6,width:24,height:24,display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:"bold",color:"#fff",flexShrink:0}}>
+                  {answered?(icon||String.fromCharCode(65+idx)):String.fromCharCode(65+idx)}
+                </span>
+                {opt}
+              </button>
+            );
+          })}
+        </div>
+        {answered&&<div style={{margin:"0 16px",background:sel===q.correct?"#0d3b1e":"#1a0d0d",border:`1px solid ${sel===q.correct?"#27ae60":"#e74c3c"}`,borderRadius:10,padding:"12px 15px",marginBottom:16}}>
+          <div style={{color:sel===q.correct?"#27ae60":"#e74c3c",fontWeight:"bold",fontSize:12,marginBottom:5}}>
+            {sel===q.correct?"✅ ¡Correcto!":"❌ Incorrecto"}
+          </div>
+          <div style={{color:"#bbb",fontSize:12,lineHeight:1.5}}>{q.explanation}</div>
+        </div>}
+        {answered&&<div style={{padding:"0 16px 20px"}}>
+          <button onClick={next} style={{width:"100%",padding:"13px",background:"#C0392B",color:"#fff",border:"none",borderRadius:10,fontSize:14,fontWeight:"bold",cursor:"pointer"}}>
+            {cur+1>=questions.length?"Ver Resultados 🏁":"Siguiente →"}
+          </button>
+        </div>}
+      </div>
+      <div style={{marginTop:13,display:"flex",justifyContent:"center",gap:18}}>
+        <div style={{color:"#27ae60",fontSize:12}}>✅ Correctas: {score}</div>
+        <div style={{color:"#444",fontSize:12}}>|</div>
+        <div style={{color:"#e74c3c",fontSize:12}}>❌ Incorrectas: {incorrectas}</div>
+      </div>
+    </div></div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Quiz/>);
+</script>
+</body>
+</html>
